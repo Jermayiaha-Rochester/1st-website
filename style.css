@@ -299,3 +299,62 @@ nav a:hover {
     color: #2D2522;
     text-decoration: underline;
 }
+
+/* Contact Form */
+
+#contact-form {
+    max-width: 600px;
+    margin: 25px auto;
+}
+
+#contact-form fieldset {
+    border: 1px solid #D2B4A1;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+#contact-form legend {
+    font-weight: bold;
+    padding: 0 10px;
+}
+
+#contact-form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+#contact-form input,
+#contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #D2B4A1;
+    border-radius: 6px;
+    font-family: 'Lato', sans-serif;
+}
+
+#contact-form textarea {
+    min-height: 120px;
+}
+
+#contact-form button {
+    margin-top: 15px;
+    padding: 12px 24px;
+    background-color: #2D2522;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#contact-form .error {
+    display: block;
+    color: #B00020;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+#contact-form [aria-invalid="true"] {
+    border: 2px solid #B00020;
+}
