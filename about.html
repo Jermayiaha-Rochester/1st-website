@@ -78,6 +78,41 @@
         <section class="content-section">
             <h2>Contact Me</h2>
 
+<section class="content-section" id="contact">
+    <h2>Contact Me</h2>
+
+    <p>I'd love to hear from you! Fill out the form below.</p>
+
+    <form id="contact-form">
+
+        <fieldset>
+            <legend>Your Contact Information</legend>
+
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name" required>
+            <span class="error" id="name-error"></span>
+
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email" required>
+            <span class="error" id="email-error"></span>
+
+            <label for="subject">Subject:</label>
+            <input type="text" id="subject" name="subject" required>
+            <span class="error" id="subject-error"></span>
+
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" required></textarea>
+            <span class="error" id="message-error"></span>
+
+        </fieldset>
+
+        <button type="submit">Send Message</button>
+
+        <p id="form-status" role="status" aria-live="polite"></p>
+
+    </form>
+</section>
+
            <p>
     <a href="mailto:Jrochester@my.campus.edu">
         Jrochester@my.campus.edu
@@ -91,5 +126,38 @@
         <p>&copy; 2026 Mya's Portfolio</p>
     </footer>
 
+
+<script>
+document.getElementById("contact-form").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const fields = ["name", "email", "subject", "message"];
+    let valid = true;
+
+    fields.forEach(function(field) {
+        const input = document.getElementById(field);
+        const error = document.getElementById(field + "-error");
+
+        error.textContent = "";
+        input.removeAttribute("aria-invalid");
+
+        if (!input.checkValidity()) {
+            valid = false;
+            input.setAttribute("aria-invalid", "true");
+            error.textContent = "Please enter a valid " + field + ".";
+        }
+    });
+
+    const status = document.getElementById("form-status");
+
+    if (valid) {
+        status.textContent = "Your form is ready to be submitted.";
+    } else {
+        status.textContent = "Please correct the errors below.";
+    }
+});
+</script>
+
+    
 </body>
 </html>
