@@ -30,6 +30,49 @@
     </nav>
 
     <main id="main-content">
+        
+        <section class="content-section" id="more-about">
+    <h2>More About Me</h2>
+    <button type="button" id="toggle-about">
+        Show More About Me
+    </button>
+
+    <div id="about-extra" hidden>
+        <p>
+            I am continuing to learn web development and build
+            projects that help me grow my skills. I enjoy learning
+            new things and challenging myself.
+        </p>
+    </div>
+</section>
+
+<section class="content-section" id="contact">
+    <h2>Contact Me</h2>
+
+    <form id="contact-form" novalidate>
+        <div>
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+            <p class="error-message" id="name-error"></p>
+        </div>
+
+        <div>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            <p class="error-message" id="email-error"></p>
+        </div>
+
+        <div>
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" required></textarea>
+            <p class="error-message" id="message-error"></p>
+        </div>
+
+        <button type="submit">Submit</button>
+
+        <p id="form-success" role="status"></p>
+    </form>
+</section>
 
         <section class="content-section">
             <h2>Who I Am</h2>
@@ -158,6 +201,7 @@ document.getElementById("contact-form").addEventListener("submit", function(even
 });
 </script>
 
-    
+   <script src="script.js"></script>
+
 </body>
 </html>

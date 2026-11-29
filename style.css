@@ -278,7 +278,6 @@ html {
     }
 }
 
-}
 
 /* Current page navigation */
 nav a[aria-current="page"] {
@@ -357,4 +356,36 @@ nav a:hover {
 
 #contact-form [aria-invalid="true"] {
     border: 2px solid #B00020;
+}
+
+.error-message {
+    color: #b91c1c;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+input,
+textarea {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+}
+
+input:focus,
+textarea:focus,
+button:focus-visible {
+    outline: 3px solid #7c3aed;
+    outline-offset: 2px;
+}
+
+button {
+    cursor: pointer;
+}
+
+#form-success {
+    color: #166534;
+    font-weight: bold;
 }
