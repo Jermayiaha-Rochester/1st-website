@@ -1,8 +1,12 @@
-// DOM Interaction: Show and hide additional About Me content
+// ========================================
+// SHOW MORE ABOUT ME BUTTON
+// ========================================
+
 const aboutButton = document.querySelector("#toggle-about");
 const extraAboutContent = document.querySelector("#about-extra");
 
 aboutButton.addEventListener("click", function () {
+
     const isHidden = extraAboutContent.hidden;
 
     extraAboutContent.hidden = !isHidden;
@@ -10,85 +14,164 @@ aboutButton.addEventListener("click", function () {
     aboutButton.textContent = isHidden
         ? "Hide More About Me"
         : "Show More About Me";
+
 });
 
-// Contact Form Validation
+
+// ========================================
+// CONTACT FORM VALIDATION
+// ========================================
+
 const contactForm = document.querySelector("#contact-form");
 
-const nameInput = document.querySelector("#name");
-const emailInput = document.querySelector("#email");
-const messageInput = document.querySelector("#message");
+const fields = ["name", "email", "subject", "message"];
 
-const nameError = document.querySelector("#name-error");
-const emailError = document.querySelector("#email-error");
-const messageError = document.querySelector("#message-error");
+const formStatus = document.querySelector("#form-status");
 
-const successMessage = document.querySelector("#form-success");
 
+// Show an error message
 function showError(input, errorElement, message) {
+
     errorElement.textContent = message;
+
     input.setAttribute("aria-invalid", "true");
-    input.setAttribute("aria-describedby", errorElement.id);
+
 }
 
+
+// Clear an error message
 function clearError(input, errorElement) {
+
     errorElement.textContent = "";
+
     input.removeAttribute("aria-invalid");
-    input.removeAttribute("aria-describedby");
+
 }
+
 
 // Clear errors when the user starts correcting a field
-nameInput.addEventListener("input", function () {
-    clearError(nameInput, nameError);
-    successMessage.textContent = "";
+fields.forEach(function (field) {
+
+    const input = document.getElementById(field);
+
+    const error = document.getElementById(field + "-error");
+
+    input.addEventListener("input", function () {
+
+        clearError(input, error);
+
+        formStatus.textContent = "";
+
+    });
+
 });
 
-emailInput.addEventListener("input", function () {
-    clearError(emailInput, emailError);
-    successMessage.textContent = "";
-});
 
-messageInput.addEventListener("input", function () {
-    clearError(messageInput, messageError);
-    successMessage.textContent = "";
-});
-
-// Validate form when submitted
+// Validate the form when submitted
 contactForm.addEventListener("submit", function (event) {
+
     event.preventDefault();
 
     let formIsValid = true;
 
-    clearError(nameInput, nameError);
-    clearError(emailInput, emailError);
-    clearError(messageInput, messageError);
-    successMessage.textContent = "";
+    formStatus.textContent = "";
 
-    if (nameInput.value.trim() === "") {
-        showError(nameInput, nameError, "Please enter your name.");
-        formIsValid = false;
-    }
+    fields.forEach(function (field) {
 
-    if (emailInput.value.trim() === "") {
-        showError(emailInput, emailError, "Please enter your email.");
-        formIsValid = false;
-    } else if (!emailInput.validity.valid) {
-        showError(emailInput, emailError, "Please enter a valid email address.");
-        formIsValid = false;
-    }
+        const input = document.getElementById(field);
 
-    if (messageInput.value.trim() === "") {
-        showError(messageInput, messageError, "Please enter a message.");
-        formIsValid = false;
-    }
+        const error = document.getElementById(field + "-error");
+
+        clearError(input, error);
+
+        if (input.value.trim() === "") {
+
+            showError(
+                input,
+                error,
+                "Please enter your " + field + "."
+            );
+
+            formIsValid = false;
+
+        }
+
+        else if (!input.checkValidity()) {
+
+            showError(
+                input,
+                error,
+                "Please enter a valid " + field + "."
+            );
+
+            formIsValid = false;
+
+        }
+
+    });
+
 
     if (formIsValid) {
-        successMessage.textContent =
+
+        formStatus.textContent =
             "Thank you! Your form passed validation.";
 
         contactForm.reset();
-    } else {
-        const firstInvalidField = contactForm.querySelector('[aria-invalid="true"]');
-        firstInvalidField.focus();
+
     }
+
+    else {
+
+        formStatus.textContent =
+            "Please correct the errors above.";
+
+        const firstInvalidField =
+            contactForm.querySelector('[aria-invalid="true"]');
+
+        firstInvalidField.focus();
+
+    }
+
+});
+
+
+// ========================================
+// BONUS: FREE PUBLIC API
+// ========================================
+
+const apiButton = document.querySelector("#load-quote");
+const quoteDisplay = document.querySelector("#quote-display");
+
+apiButton.addEventListener("click", function () {
+
+    quoteDisplay.textContent = "Loading a quote...";
+
+    fetch("https://dummyjson.com/quotes/random")
+
+        .then(function (response) {
+
+            if (!response.ok) {
+                throw new Error("Unable to load quote.");
+            }
+
+            return response.json();
+
+        })
+
+        .then(function (data) {
+
+            quoteDisplay.textContent =
+                '"' + data.quote + '" — ' + data.author;
+
+        })
+
+        .catch(function (error) {
+
+            quoteDisplay.textContent =
+                "Sorry, the quote could not be loaded. Please try again.";
+
+            console.error(error);
+
+        });
+
 });
