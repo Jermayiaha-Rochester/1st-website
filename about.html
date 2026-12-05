@@ -1,21 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mya's Portfolio - About & Contact</title>
-    <link rel="stylesheet" href="style.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css">
+    <title>Mya's Portfolio - About & Contact</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
-<a class="skip-link" href="#main-content">
-    Skip to main content
-</a>
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
     <header>
         <h1>About Me</h1>
         <p>Learn more about me, my interests, and my goals.</p>
@@ -30,53 +35,32 @@
     </nav>
 
     <main id="main-content">
-        
+
+        <!-- More About Me Section -->
         <section class="content-section" id="more-about">
-    <h2>More About Me</h2>
-    <button type="button" id="toggle-about">
-        Show More About Me
-    </button>
 
-    <div id="about-extra" hidden>
-        <p>
-            I am continuing to learn web development and build
-            projects that help me grow my skills. I enjoy learning
-            new things and challenging myself.
-        </p>
-    </div>
-</section>
+            <h2>More About Me</h2>
 
-<section class="content-section" id="contact">
-    <h2>Contact Me</h2>
+            <button type="button" id="toggle-about">
+                Show More About Me
+            </button>
 
-    <form id="contact-form" novalidate>
-        <div>
-            <label for="name">Name:</label>
-            <input type="text" id="name" name="name" required>
-            <p class="error-message" id="name-error"></p>
-        </div>
+            <div id="about-extra" hidden>
+                <p>
+                    I am continuing to learn web development and build
+                    projects that help me grow my skills. I enjoy learning
+                    new things and challenging myself.
+                </p>
+            </div>
 
-        <div>
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required>
-            <p class="error-message" id="email-error"></p>
-        </div>
+        </section>
 
-        <div>
-            <label for="message">Message:</label>
-            <textarea id="message" name="message" required></textarea>
-            <p class="error-message" id="message-error"></p>
-        </div>
 
-        <button type="submit">Submit</button>
-
-        <p id="form-success" role="status"></p>
-    </form>
-</section>
-
+        <!-- Who I Am Section -->
         <section class="content-section">
+
             <h2>Who I Am</h2>
-            
+
             <img
                 src="images/MyaPicture.jpeg"
                 alt="A photo of Mya"
@@ -88,12 +72,17 @@
                 working on building my skills with HTML and other
                 web technologies.
             </p>
+
         </section>
 
+
+        <!-- My Interests Section -->
         <section class="content-section">
+
             <h2>My Interests</h2>
 
             <article>
+
                 <h3>Things I Enjoy</h3>
 
                 <ul>
@@ -104,9 +93,11 @@
                     <li>Gardening</li>
                     <li>Cooking & Baking</li>
                 </ul>
+
             </article>
 
             <article>
+
                 <h3>My Goals</h3>
 
                 <p>
@@ -114,94 +105,114 @@
                     create websites that are useful, creative, and easy
                     for people to use.
                 </p>
+
             </article>
 
         </section>
 
-        <section class="content-section">
+
+        <!-- Contact Form Section -->
+        <section class="content-section" id="contact">
+
             <h2>Contact Me</h2>
 
-<section class="content-section" id="contact">
-    <h2>Contact Me</h2>
+            <p>
+                I'd love to hear from you! Fill out the form below.
+            </p>
 
-    <p>I'd love to hear from you! Fill out the form below.</p>
+            <form id="contact-form" novalidate>
 
-    <form id="contact-form">
+                <fieldset>
 
-        <fieldset>
-            <legend>Your Contact Information</legend>
+                    <legend>Your Contact Information</legend>
 
-            <label for="name">Full Name:</label>
-            <input type="text" id="name" name="name" required>
-            <span class="error" id="name-error"></span>
+                    <label for="name">Full Name:</label>
 
-            <label for="email">Email Address:</label>
-            <input type="email" id="email" name="email" required>
-            <span class="error" id="email-error"></span>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        required
+                        aria-describedby="name-error"
+                    >
 
-            <label for="subject">Subject:</label>
-            <input type="text" id="subject" name="subject" required>
-            <span class="error" id="subject-error"></span>
+                    <span class="error" id="name-error"></span>
 
-            <label for="message">Message:</label>
-            <textarea id="message" name="message" required></textarea>
-            <span class="error" id="message-error"></span>
 
-        </fieldset>
+                    <label for="email">Email Address:</label>
 
-        <button type="submit">Send Message</button>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                        aria-describedby="email-error"
+                    >
 
-        <p id="form-status" role="status" aria-live="polite"></p>
+                    <span class="error" id="email-error"></span>
 
-    </form>
-</section>
 
-           <p>
-    <a href="mailto:Jrochester@my.campus.edu">
-        Jrochester@my.campus.edu
-    </a>
-</p>
+                    <label for="subject">Subject:</label>
+
+                    <input
+                        type="text"
+                        id="subject"
+                        name="subject"
+                        required
+                        aria-describedby="subject-error"
+                    >
+
+                    <span class="error" id="subject-error"></span>
+
+
+                    <label for="message">Message:</label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        required
+                        aria-describedby="message-error"
+                    ></textarea>
+
+                    <span class="error" id="message-error"></span>
+
+                </fieldset>
+
+                <button type="submit">
+                    Send Message
+                </button>
+
+                <p
+                    id="form-status"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+            <p>
+                You can also email me directly:
+
+                <a href="mailto:Jrochester@my.campus.edu">
+                    Jrochester@my.campus.edu
+                </a>
+            </p>
+
         </section>
 
     </main>
 
+
     <footer>
+
         <p>&copy; 2026 Mya's Portfolio</p>
+
     </footer>
 
 
-<script>
-document.getElementById("contact-form").addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const fields = ["name", "email", "subject", "message"];
-    let valid = true;
-
-    fields.forEach(function(field) {
-        const input = document.getElementById(field);
-        const error = document.getElementById(field + "-error");
-
-        error.textContent = "";
-        input.removeAttribute("aria-invalid");
-
-        if (!input.checkValidity()) {
-            valid = false;
-            input.setAttribute("aria-invalid", "true");
-            error.textContent = "Please enter a valid " + field + ".";
-        }
-    });
-
-    const status = document.getElementById("form-status");
-
-    if (valid) {
-        status.textContent = "Your form is ready to be submitted.";
-    } else {
-        status.textContent = "Please correct the errors below.";
-    }
-});
-</script>
-
-   <script src="script.js"></script>
+    <!-- JavaScript -->
+    <script src="script.js"></script>
 
 </body>
+
 </html>
