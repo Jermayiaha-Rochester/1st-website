@@ -172,7 +172,8 @@ a {
 }
 
 a:hover {
-    color: #E5A89E;
+    color: #2D2522;
+    text-decoration: underline;
 }
 
 /* FOOTER */
@@ -415,4 +416,21 @@ button {
 .project-link:focus-visible {
     outline: 3px solid #2D2522;
     outline-offset: 4px;
+}
+/* Accessible Skip Link */
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 10px;
+    background-color: #2D2522;
+    color: #FFFDF9;
+    padding: 12px 20px;
+    border-radius: 6px;
+    z-index: 1000;
+}
+
+.skip-link:focus {
+    top: 10px;
+    color: #FFFDF9;
 }
