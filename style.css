@@ -434,3 +434,43 @@ button {
     top: 10px;
     color: #FFFDF9;
 }
+
+/* Interactive Buttons */
+
+#toggle-about,
+#load-quote {
+    background-color: #2D2522;
+    color: #FFFDF9;
+    font-family: 'Lato', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#toggle-about:hover,
+#load-quote:hover,
+#contact-form button:hover {
+    background-color: #D2B4A1;
+    color: #2D2522;
+}
+
+#about-extra {
+    margin-top: 20px;
+}
+
+#contact-form fieldset {
+    min-width: 0;
+}
+
+#contact-form input,
+#contact-form textarea {
+    border-color: #80675A;
+    font-size: 16px;
+}
+
+#form-status {
+    font-weight: bold;
+}
