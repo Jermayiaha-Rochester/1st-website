@@ -11,6 +11,8 @@ aboutButton.addEventListener("click", function () {
 
     extraAboutContent.hidden = !isHidden;
 
+    aboutButton.setAttribute("aria-expanded", String(isHidden));
+
     aboutButton.textContent = isHidden
         ? "Hide More About Me"
         : "Show More About Me";
