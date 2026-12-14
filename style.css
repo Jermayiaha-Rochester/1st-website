@@ -389,3 +389,30 @@ button {
     color: #166534;
     font-weight: bold;
 }
+
+/* GitHub Project Link */
+
+.project-link {
+    display: inline-block;
+    background-color: #2D2522;
+    color: #FFFDF9;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    margin-top: 12px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.project-link:hover {
+    background-color: #D2B4A1;
+    color: #2D2522;
+    text-decoration: underline;
+}
+
+.project-link:focus-visible {
+    outline: 3px solid #2D2522;
+    outline-offset: 4px;
+}
