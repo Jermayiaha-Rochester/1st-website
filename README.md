@@ -86,6 +86,22 @@ Throughout this project, I worked to make my website more accessible by implemen
 - Keyboard-accessible buttons.
 
 I used the WAVE accessibility checker to identify and correct accessibility issues throughout the development process.
+## Final Accessibility Audit
+
+All three pages were tested using the WAVE accessibility
+checker after the final website deployment.
+
+| Page | Accessibility Errors | Contrast Errors |
+|------|----------------------|-----------------|
+| Home | 0 | 0 |
+| Projects | 0 | 0 |
+| About/Contact | 0 | 0 |
+
+All three pages passed the WAVE audit with zero
+accessibility errors and zero contrast errors.
+
+I also tested keyboard navigation, interactive features,
+and responsive layouts at 320px, 768px, and 1200px.
 
 ## JavaScript Interactions
 
